@@ -8,6 +8,8 @@ This README assumes you have **never** used Node.js, Express, MongoDB, Git, or R
 
 ---
 
+Live Demo : https://shopshpere.onrender.com
+
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
