@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F1ECE3"/>
+  <g transform="translate(200,200)">
+    <path d="M -70 -40 L 20 -40 L 70 10 L 10 70 L -70 -10 Z" fill="#FAF8F5" stroke="#E8E3DB" stroke-width="2"/>
+    <circle cx="-45" cy="-25" r="6" fill="#F1ECE3" stroke="#E8E3DB" stroke-width="2"/>
+  </g>
+  <text x="200" y="320" font-family="Georgia, serif" font-size="16" fill="#6B675F" text-anchor="middle">ShopSphere</text>
+</svg>

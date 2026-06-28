@@ -1,0 +1,27 @@
+<section class="container page-section confirmation-section">
+  <div class="confirmation-card">
+    <div class="confirmation-icon">✓</div>
+    <h1>Order confirmed!</h1>
+    <p>Thanks for shopping with ShopSphere. Your order has been placed and is now <strong><%= order.orderStatus %></strong>.</p>
+
+    <div class="confirmation-meta">
+      <p><strong>Order ID:</strong> <%= order._id %></p>
+      <p><strong>Total:</strong> $<%= order.totalPrice.toFixed(2) %></p>
+      <p><strong>Shipping to:</strong> <%= order.shippingAddress %></p>
+    </div>
+
+    <ul class="checkout-item-list">
+      <% order.products.forEach(function(p) { %>
+        <li>
+          <span><%= p.name %> × <%= p.quantity %></span>
+          <span>$<%= (p.price * p.quantity).toFixed(2) %></span>
+        </li>
+      <% }); %>
+    </ul>
+
+    <div class="confirmation-actions">
+      <a href="/orders/<%= order._id %>" class="btn-ghost">View order details</a>
+      <a href="/products" class="btn-primary">Continue shopping</a>
+    </div>
+  </div>
+</section>

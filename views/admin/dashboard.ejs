@@ -1,0 +1,64 @@
+<section class="admin-layout container">
+  <%- include('../partials/adminSidebar', { active: 'dashboard' }) %>
+
+  <div class="admin-content">
+    <h1>Dashboard</h1>
+
+    <div class="admin-stat-grid">
+      <div class="admin-stat-card">
+        <p class="admin-stat-label">Products</p>
+        <p class="admin-stat-value"><%= productCount %></p>
+      </div>
+      <div class="admin-stat-card">
+        <p class="admin-stat-label">Categories</p>
+        <p class="admin-stat-value"><%= categoryCount %></p>
+      </div>
+      <div class="admin-stat-card">
+        <p class="admin-stat-label">Users</p>
+        <p class="admin-stat-value"><%= userCount %></p>
+      </div>
+      <div class="admin-stat-card">
+        <p class="admin-stat-label">Orders</p>
+        <p class="admin-stat-value"><%= orderCount %></p>
+      </div>
+      <div class="admin-stat-card admin-stat-highlight">
+        <p class="admin-stat-label">Revenue (non-pending)</p>
+        <p class="admin-stat-value">$<%= totalRevenue.toFixed(2) %></p>
+      </div>
+    </div>
+
+    <div class="admin-two-col">
+      <div class="admin-panel">
+        <h2>Low stock alerts</h2>
+        <% if (lowStock.length === 0) { %>
+          <p class="empty-state-sm">All products are well stocked.</p>
+        <% } else { %>
+          <ul class="admin-list">
+            <% lowStock.forEach(function(p) { %>
+              <li>
+                <span><%= p.name %></span>
+                <span class="badge badge-lowstock"><%= p.stock %> left</span>
+              </li>
+            <% }); %>
+          </ul>
+        <% } %>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Recent orders</h2>
+        <% if (recentOrders.length === 0) { %>
+          <p class="empty-state-sm">No orders yet.</p>
+        <% } else { %>
+          <ul class="admin-list">
+            <% recentOrders.forEach(function(o) { %>
+              <li>
+                <span><%= o.user ? o.user.username : 'Deleted user' %> — $<%= o.totalPrice.toFixed(2) %></span>
+                <span class="status-badge status-<%= o.orderStatus.toLowerCase() %>"><%= o.orderStatus %></span>
+              </li>
+            <% }); %>
+          </ul>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>

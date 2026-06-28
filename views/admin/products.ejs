@@ -1,0 +1,47 @@
+<section class="admin-layout container">
+  <%- include('../partials/adminSidebar', { active: 'products' }) %>
+
+  <div class="admin-content">
+    <div class="admin-content-head">
+      <h1>Manage Products</h1>
+      <a href="/admin/products/new" class="btn-primary btn-sm">+ Add product</a>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Rating</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function(p) { %>
+            <tr>
+              <td><img src="<%= p.images[0] %>" alt="<%= p.name %>" class="admin-table-thumb" /></td>
+              <td><%= p.name %></td>
+              <td><%= p.category ? p.category.name : '—' %></td>
+              <td>$<%= p.price.toFixed(2) %></td>
+              <td><%= p.stock %></td>
+              <td><%= p.rating.toFixed(1) %></td>
+              <td class="admin-table-actions">
+                <a href="/admin/products/<%= p._id %>/edit" class="btn-ghost btn-sm">Edit</a>
+                <form action="/admin/products/<%= p._id %>/delete" method="POST" onsubmit="return confirm('Delete this product?');">
+                  <button type="submit" class="btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <% if (products.length === 0) { %>
+        <p class="empty-state-sm">No products yet. Add your first one.</p>
+      <% } %>
+    </div>
+  </div>
+</section>

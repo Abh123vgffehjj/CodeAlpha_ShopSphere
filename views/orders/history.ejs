@@ -1,0 +1,26 @@
+<section class="container page-section">
+  <h1>My Orders</h1>
+
+  <% if (orders.length === 0) { %>
+    <div class="empty-state">
+      <p>You haven't placed any orders yet.</p>
+      <a href="/products" class="btn-primary">Start shopping</a>
+    </div>
+  <% } else { %>
+    <div class="order-list">
+      <% orders.forEach(function(order) { %>
+        <a href="/orders/<%= order._id %>" class="order-row">
+          <div class="order-row-main">
+            <p class="order-row-id">Order #<%= order._id.toString().slice(-8).toUpperCase() %></p>
+            <p class="order-row-date"><%= order.createdAt.toDateString() %></p>
+          </div>
+          <div class="order-row-items">
+            <%= order.products.length %> item<%= order.products.length === 1 ? '' : 's' %>
+          </div>
+          <div class="order-row-total">$<%= order.totalPrice.toFixed(2) %></div>
+          <span class="status-badge status-<%= order.orderStatus.toLowerCase() %>"><%= order.orderStatus %></span>
+        </a>
+      <% }); %>
+    </div>
+  <% } %>
+</section>

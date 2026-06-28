@@ -1,0 +1,52 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">New season, new finds</p>
+      <h1 class="hero-title">Shop things<br />worth <em>keeping</em>.</h1>
+      <p class="hero-sub">ShopSphere curates everyday goods that earn their shelf space — built and priced honestly, one tag at a time.</p>
+      <div class="hero-actions">
+        <a href="/products" class="btn-primary">Browse the shop</a>
+        <a href="#categories" class="btn-ghost">View categories</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-tag-stack">
+        <span class="hero-floating-tag tag-1">$24.00</span>
+        <span class="hero-floating-tag tag-2">$58.50</span>
+        <span class="hero-floating-tag tag-3">$12.99</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <h2>Shop by category</h2>
+      <a href="/products" class="section-head-link">See everything →</a>
+    </div>
+    <div class="category-grid">
+      <% categories.forEach(function(cat) { %>
+        <a href="/products?category=<%= cat._id %>" class="category-pill"><%= cat.name %></a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <h2>Featured products</h2>
+      <a href="/products?sort=rating" class="section-head-link">Top rated →</a>
+    </div>
+    <% if (featuredProducts.length === 0) { %>
+      <p class="empty-state">No products yet. Check back soon, or run the seed script to add sample data.</p>
+    <% } else { %>
+      <div class="product-grid">
+        <% featuredProducts.forEach(function(product) { %>
+          <%- include('partials/productCard', { product: product }) %>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>

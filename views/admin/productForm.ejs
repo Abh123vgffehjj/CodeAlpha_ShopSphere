@@ -1,0 +1,57 @@
+<section class="admin-layout container">
+  <%- include('../partials/adminSidebar', { active: 'products' }) %>
+
+  <div class="admin-content">
+    <h1><%= isEdit ? 'Edit Product' : 'Add Product' %></h1>
+
+    <% if (errors.length > 0) { %>
+      <div class="form-errors">
+        <% errors.forEach(function(err) { %><p><%= err.msg %></p><% }); %>
+      </div>
+    <% } %>
+
+    <form action="<%= isEdit ? '/admin/products/' + product._id : '/admin/products' %>" method="POST" enctype="multipart/form-data" class="admin-form">
+      <label for="name">Product name</label>
+      <input type="text" id="name" name="name" required value="<%= product.name || '' %>" />
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" required><%= product.description || '' %></textarea>
+
+      <div class="admin-form-row">
+        <div>
+          <label for="price">Price ($)</label>
+          <input type="number" id="price" name="price" step="0.01" min="0" required value="<%= product.price || '' %>" />
+        </div>
+        <div>
+          <label for="stock">Stock quantity</label>
+          <input type="number" id="stock" name="stock" min="0" required value="<%= product.stock !== undefined ? product.stock : '' %>" />
+        </div>
+        <div>
+          <label for="rating">Rating (0-5)</label>
+          <input type="number" id="rating" name="rating" step="0.1" min="0" max="5" value="<%= product.rating || 4.5 %>" />
+        </div>
+      </div>
+
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Select a category</option>
+        <% categories.forEach(function(cat) { %>
+          <option value="<%= cat._id %>" <%= String(product.category && product.category._id ? product.category._id : product.category) === String(cat._id) ? 'selected' : '' %>><%= cat.name %></option>
+        <% }); %>
+      </select>
+
+      <label for="images">Product images <%= isEdit ? '(leave blank to keep current images)' : '' %></label>
+      <input type="file" id="images" name="images" accept="image/*" multiple />
+
+      <% if (isEdit && product.images && product.images.length) { %>
+        <div class="admin-current-images">
+          <% product.images.forEach(function(img) { %>
+            <img src="<%= img %>" alt="Current product image" />
+          <% }); %>
+        </div>
+      <% } %>
+
+      <button type="submit" class="btn-primary btn-block"><%= isEdit ? 'Save changes' : 'Create product' %></button>
+    </form>
+  </div>
+</section>

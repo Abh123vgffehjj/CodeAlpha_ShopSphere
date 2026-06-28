@@ -1,0 +1,33 @@
+<section class="admin-layout container">
+  <%- include('../partials/adminSidebar', { active: 'users' }) %>
+
+  <div class="admin-content">
+    <h1>Manage Users</h1>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.username %></td>
+              <td><%= u.email %></td>
+              <td><span class="badge <%= u.role === 'admin' ? 'badge-instock' : '' %>"><%= u.role %></span></td>
+              <td><%= u.createdAt.toDateString() %></td>
+              <td class="admin-table-actions">
+                <form action="/admin/users/<%= u._id %>/toggle-admin" method="POST">
+                  <button type="submit" class="btn-ghost btn-sm"><%= u.role === 'admin' ? 'Revoke admin' : 'Make admin' %></button>
+                </form>
+                <form action="/admin/users/<%= u._id %>/delete" method="POST" onsubmit="return confirm('Delete this user?');">
+                  <button type="submit" class="btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

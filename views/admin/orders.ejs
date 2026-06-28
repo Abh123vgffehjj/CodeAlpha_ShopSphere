@@ -1,0 +1,39 @@
+<section class="admin-layout container">
+  <%- include('../partials/adminSidebar', { active: 'orders' }) %>
+
+  <div class="admin-content">
+    <h1>Manage Orders</h1>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(function(o) { %>
+            <tr>
+              <td>#<%= o._id.toString().slice(-8).toUpperCase() %></td>
+              <td><%= o.user ? o.user.username : 'Deleted user' %></td>
+              <td><%= o.products.length %></td>
+              <td>$<%= o.totalPrice.toFixed(2) %></td>
+              <td>
+                <form action="/admin/orders/<%= o._id %>/status" method="POST" class="admin-status-form">
+                  <select name="orderStatus" onchange="this.form.requestSubmit()">
+                    <option value="Pending" <%= o.orderStatus === 'Pending' ? 'selected' : '' %>>Pending</option>
+                    <option value="Processing" <%= o.orderStatus === 'Processing' ? 'selected' : '' %>>Processing</option>
+                    <option value="Shipped" <%= o.orderStatus === 'Shipped' ? 'selected' : '' %>>Shipped</option>
+                    <option value="Delivered" <%= o.orderStatus === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+                  </select>
+                </form>
+              </td>
+              <td><%= o.createdAt.toDateString() %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <% if (orders.length === 0) { %>
+        <p class="empty-state-sm">No orders yet.</p>
+      <% } %>
+    </div>
+  </div>
+</section>

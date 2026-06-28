@@ -1,0 +1,60 @@
+<section class="container page-section">
+  <a href="/products" class="back-link">← Back to shop</a>
+
+  <div class="product-details">
+    <div class="product-details-gallery">
+      <img src="<%= product.images[0] %>" alt="<%= product.name %>" class="product-details-main-image" id="mainImage" />
+      <% if (product.images.length > 1) { %>
+        <div class="product-details-thumbs">
+          <% product.images.forEach(function(img) { %>
+            <img src="<%= img %>" alt="<%= product.name %> thumbnail" class="product-details-thumb" onclick="document.getElementById('mainImage').src=this.src" />
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="product-details-info">
+      <p class="product-details-category"><%= product.category ? product.category.name : 'Uncategorized' %></p>
+      <h1 class="product-details-name"><%= product.name %></h1>
+      <%- include('../partials/starRating', { rating: product.rating }) %>
+
+      <div class="product-details-price-row">
+        <%- include('../partials/priceTag', { price: product.price, size: 'lg' }) %>
+        <% if (product.stock > 0) { %>
+          <span class="badge badge-instock">In stock (<%= product.stock %> available)</span>
+        <% } else { %>
+          <span class="badge badge-outofstock">Out of stock</span>
+        <% } %>
+      </div>
+
+      <p class="product-details-description"><%= product.description %></p>
+
+      <% if (product.stock > 0) { %>
+        <form action="/cart/add" method="POST" class="add-to-cart-form">
+          <input type="hidden" name="productId" value="<%= product._id %>" />
+          <input type="hidden" name="redirectTo" value="/products/<%= product._id %>" />
+          <label for="quantity" class="qty-label">Quantity</label>
+          <div class="qty-selector">
+            <button type="button" class="qty-btn" onclick="document.getElementById('quantity').stepDown()">−</button>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" max="<%= product.stock %>" />
+            <button type="button" class="qty-btn" onclick="document.getElementById('quantity').stepUp()">+</button>
+          </div>
+          <button type="submit" class="btn-primary btn-add-to-cart-lg">Add to cart</button>
+        </form>
+      <% } else { %>
+        <button class="btn-primary btn-add-to-cart-lg" disabled>Out of stock</button>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (relatedProducts.length > 0) { %>
+    <div class="section-head related-head">
+      <h2>You might also like</h2>
+    </div>
+    <div class="product-grid">
+      <% relatedProducts.forEach(function(p) { %>
+        <%- include('../partials/productCard', { product: p }) %>
+      <% }); %>
+    </div>
+  <% } %>
+</section>

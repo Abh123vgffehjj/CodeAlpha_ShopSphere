@@ -1,0 +1,35 @@
+<section class="container page-section">
+  <h1>My Profile</h1>
+
+  <div class="profile-layout">
+    <form action="/profile" method="POST" class="auth-form profile-form">
+      <% if (errors.length > 0) { %>
+        <div class="form-errors">
+          <% errors.forEach(function(err) { %><p><%= err.msg %></p><% }); %>
+        </div>
+      <% } %>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required minlength="3" maxlength="30" value="<%= user.username %>" />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" value="<%= user.email %>" disabled />
+      <p class="field-hint">Email cannot be changed.</p>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" value="<%= user.phone || '' %>" placeholder="e.g. +1 555 123 4567" />
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="3" placeholder="Your default shipping address"><%= user.address || '' %></textarea>
+
+      <button type="submit" class="btn-primary btn-block">Save changes</button>
+    </form>
+
+    <aside class="cart-summary profile-meta">
+      <h2>Account info</h2>
+      <p><strong>Role:</strong> <%= user.role %></p>
+      <p><strong>Member since:</strong> <%= user.createdAt.toDateString() %></p>
+      <a href="/orders" class="btn-ghost btn-block">View order history</a>
+    </aside>
+  </div>
+</section>

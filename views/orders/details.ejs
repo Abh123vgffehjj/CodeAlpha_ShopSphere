@@ -1,0 +1,41 @@
+<section class="container page-section">
+  <a href="/orders" class="back-link">← Back to my orders</a>
+
+  <div class="order-details-head">
+    <h1>Order #<%= order._id.toString().slice(-8).toUpperCase() %></h1>
+    <span class="status-badge status-<%= order.orderStatus.toLowerCase() %>"><%= order.orderStatus %></span>
+  </div>
+  <p class="order-details-date">Placed on <%= order.createdAt.toDateString() %></p>
+
+  <div class="order-status-tracker">
+    <% const stages = ['Pending', 'Processing', 'Shipped', 'Delivered']; %>
+    <% const currentIndex = stages.indexOf(order.orderStatus); %>
+    <% stages.forEach(function(stage, i) { %>
+      <div class="tracker-stage <%= i <= currentIndex ? 'tracker-stage-done' : '' %>">
+        <span class="tracker-dot"></span>
+        <span class="tracker-label"><%= stage %></span>
+      </div>
+    <% }); %>
+  </div>
+
+  <div class="order-details-layout">
+    <ul class="checkout-item-list order-details-items">
+      <% order.products.forEach(function(p) { %>
+        <li>
+          <span><%= p.name %> × <%= p.quantity %></span>
+          <span>$<%= (p.price * p.quantity).toFixed(2) %></span>
+        </li>
+      <% }); %>
+    </ul>
+
+    <aside class="cart-summary">
+      <h2>Shipping Info</h2>
+      <p><strong>Address:</strong> <%= order.shippingAddress %></p>
+      <p><strong>Phone:</strong> <%= order.phone %></p>
+      <div class="cart-summary-row cart-summary-total">
+        <span>Total</span>
+        <span>$<%= order.totalPrice.toFixed(2) %></span>
+      </div>
+    </aside>
+  </div>
+</section>

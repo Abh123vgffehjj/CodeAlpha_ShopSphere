@@ -1,0 +1,39 @@
+<section class="container page-section">
+  <h1>Checkout</h1>
+
+  <div class="checkout-layout">
+    <form action="/checkout" method="POST" class="checkout-form">
+      <% if (errors.length > 0) { %>
+        <div class="form-errors">
+          <% errors.forEach(function(err) { %><p><%= err.msg %></p><% }); %>
+        </div>
+      <% } %>
+
+      <h2>Shipping details</h2>
+
+      <label for="shippingAddress">Shipping address</label>
+      <textarea id="shippingAddress" name="shippingAddress" rows="3" required placeholder="Street, city, state, ZIP code"><%= user.address || '' %></textarea>
+
+      <label for="phone">Phone number</label>
+      <input type="tel" id="phone" name="phone" required placeholder="e.g. +1 555 123 4567" value="<%= user.phone || '' %>" />
+
+      <button type="submit" class="btn-primary btn-block">Place order</button>
+    </form>
+
+    <aside class="cart-summary">
+      <h2>Order Summary</h2>
+      <ul class="checkout-item-list">
+        <% items.forEach(function(item) { %>
+          <li>
+            <span><%= item.product.name %> × <%= item.quantity %></span>
+            <span>$<%= (item.product.price * item.quantity).toFixed(2) %></span>
+          </li>
+        <% }); %>
+      </ul>
+      <div class="cart-summary-row cart-summary-total">
+        <span>Total</span>
+        <span>$<%= subtotal.toFixed(2) %></span>
+      </div>
+    </aside>
+  </div>
+</section>

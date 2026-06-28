@@ -1,0 +1,42 @@
+<section class="admin-layout container">
+  <%- include('../partials/adminSidebar', { active: 'categories' }) %>
+
+  <div class="admin-content">
+    <h1>Manage Categories</h1>
+
+    <% if (errors.length > 0) { %>
+      <div class="form-errors">
+        <% errors.forEach(function(err) { %><p><%= err.msg %></p><% }); %>
+      </div>
+    <% } %>
+
+    <form action="/admin/categories" method="POST" class="admin-inline-form">
+      <input type="text" name="name" placeholder="New category name" required minlength="2" maxlength="50" />
+      <button type="submit" class="btn-primary btn-sm">Add category</button>
+    </form>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Name</th><th>Slug</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% categories.forEach(function(cat) { %>
+            <tr>
+              <td><%= cat.name %></td>
+              <td><%= cat.slug %></td>
+              <td class="admin-table-actions">
+                <form action="/admin/categories/<%= cat._id %>/delete" method="POST" onsubmit="return confirm('Delete this category?');">
+                  <button type="submit" class="btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <% if (categories.length === 0) { %>
+        <p class="empty-state-sm">No categories yet.</p>
+      <% } %>
+    </div>
+  </div>
+</section>

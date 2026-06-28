@@ -1,0 +1,30 @@
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Log in</h1>
+    <p class="auth-sub">Welcome back to ShopSphere.</p>
+
+    <% if (errors.length > 0) { %>
+      <div class="form-errors">
+        <% errors.forEach(function(err) { %><p><%= err.msg %></p><% }); %>
+      </div>
+    <% } %>
+
+    <form action="/auth/login" method="POST" class="auth-form">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required value="<%= formData.email || '' %>" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit" class="btn-primary btn-block">Log in</button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="/auth/register">Sign up</a></p>
+
+    <div class="demo-hint">
+      <p><strong>Demo accounts</strong></p>
+      <p>User: demo@shopsphere.com / demo1234</p>
+      <p>Admin: admin@shopsphere.com / admin1234</p>
+    </div>
+  </div>
+</section>

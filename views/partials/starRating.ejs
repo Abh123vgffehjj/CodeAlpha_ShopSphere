@@ -1,0 +1,10 @@
+<%
+const ratingValue = typeof rating !== 'undefined' ? rating : 0;
+const fullStars = Math.round(ratingValue);
+%>
+<span class="star-rating" aria-label="Rated <%= ratingValue %> out of 5">
+  <% for (let i = 1; i <= 5; i++) { %>
+    <svg width="14" height="14" viewBox="0 0 24 24" class="<%= i <= fullStars ? 'star-filled' : 'star-empty' %>" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279L0 9.306l8.332-1.151z"/></svg>
+  <% } %>
+  <span class="star-rating-value"><%= ratingValue.toFixed(1) %></span>
+</span>

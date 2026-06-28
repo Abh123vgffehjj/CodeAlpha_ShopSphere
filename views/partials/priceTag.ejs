@@ -1,0 +1,8 @@
+<%
+// Usage: include('partials/priceTag', { price: product.price, size: 'md' })
+const tagSize = typeof size !== 'undefined' ? size : 'md';
+%>
+<span class="price-tag price-tag-<%= tagSize %>">
+  <span class="price-tag-hole"></span>
+  <span class="price-tag-amount">$<%= price.toFixed(2) %></span>
+</span>

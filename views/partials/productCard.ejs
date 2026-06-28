@@ -1,0 +1,26 @@
+<article class="product-card">
+  <a href="/products/<%= product._id %>" class="product-card-image-wrap">
+    <img src="<%= product.images[0] %>" alt="<%= product.name %>" loading="lazy" class="product-card-image" />
+    <% if (product.stock <= 0) { %>
+      <span class="badge badge-outofstock">Out of stock</span>
+    <% } else if (product.stock <= 5) { %>
+      <span class="badge badge-lowstock">Only <%= product.stock %> left</span>
+    <% } %>
+  </a>
+  <div class="product-card-body">
+    <p class="product-card-category"><%= product.category && product.category.name ? product.category.name : 'Uncategorized' %></p>
+    <h3 class="product-card-name"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
+    <%- include('starRating', { rating: product.rating }) %>
+    <div class="product-card-footer">
+      <%- include('priceTag', { price: product.price, size: 'sm' }) %>
+      <form action="/cart/add" method="POST">
+        <input type="hidden" name="productId" value="<%= product._id %>" />
+        <input type="hidden" name="quantity" value="1" />
+        <input type="hidden" name="redirectTo" value="/products" />
+        <button type="submit" class="btn-add-cart" <%= product.stock <= 0 ? 'disabled' : '' %>>
+          <%= product.stock <= 0 ? 'Sold out' : 'Add' %>
+        </button>
+      </form>
+    </div>
+  </div>
+</article>
