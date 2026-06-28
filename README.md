@@ -403,7 +403,7 @@ From now on, every time you `git push` to the `main` branch on GitHub, Render au
 
 ```
 Live Demo
-https://shopsphere.onrender.com
+https://shopshpere.onrender.com
 ```
 
 Replace this with your actual Render URL once deployed, so visitors to your GitHub repository can try the live application directly.
