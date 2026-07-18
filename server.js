@@ -39,6 +39,11 @@ app.use(mongoSanitize());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// ---------- Trust Proxy (required for Render, Heroku, and similar platforms) ----------
+// Without this, Express doesn't know the request came in over HTTPS
+// (the proxy terminates SSL), so secure session cookies get silently dropped.
+app.set('trust proxy', 1);
+
 // ---------- Sessions ----------
 app.use(
   session({
